@@ -70,7 +70,7 @@ export function shimTarget(shim) {
   // Every "%dp0%\..." path in the shim, minus its optional local node.exe; the launcher is the last one.
   const hits = [...t.matchAll(/"%~?dp0%?[\\/]?([^"%\r\n]+?\.(?:js|mjs|cjs|exe))"/gi)].map(m => m[1]).filter(f => !/(^|[\\/])node\.exe$/i.test(f))
   if (!hits.length) return null
-  const p = path.join(path.dirname(shim), hits[hits.length - 1].replace(/^[\\/]+/, ''))
+  const p = path.join(path.dirname(shim), hits[hits.length - 1].split(/[\\/]+/).join(path.sep))
   return fs.existsSync(p) ? p : null
 }
 

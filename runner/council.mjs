@@ -226,7 +226,7 @@ low | medium | high, then one line on why`
 
 const files = opt.context.map(c => { const p = path.resolve(c); return { p, text: readText(p), cap: 0 } })
 const ctxHeader = '\n\n=== CONTEXT FILES (inlined; paths are on the machine you run on) ===\n'
-let budget = PROMPT_CAP - head.length - format.length - ctxHeader.length - files.length * 160
+let budget = PROMPT_CAP - head.length - format.length - ctxHeader.length - files.reduce((sum, f) => sum + f.p.length + 130, 1)
 if (files.length && budget < 1000) { warnings.push('brief alone is near the prompt cap; context files cut hard'); budget = 1000 }
 // Water-filling: small files keep everything, the rest share what is left equally.
 let left = budget
